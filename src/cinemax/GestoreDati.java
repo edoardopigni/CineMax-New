@@ -1,7 +1,7 @@
 /*
  * Progetto CineMax - Laboratorio Interdisciplinare A
  * Autori:
- * - Daniele Paoli, Matricola: [MATRICOLA], Sede: VA
+ * - Daniele Paoli, Matricola: [761614], Sede: VA
  * - Edoardo Pigni, Matricola: 761118, Sede: VA
  * - Anes Khaia, Matricola: 760038, Sede: VA
  */
@@ -46,29 +46,30 @@ import java.util.UUID;
  */
 public class GestoreDati {
 
-    /** Directory contenente i file di persistenza. */
+    /** <code>DIR_DATA</code> indica la directory relativa dei file di persistenza. */
     private static final String DIR_DATA = "data";
 
-    /** Percorso del file binario degli utenti. */
+    /** <code>FILE_UTENTI</code> indica il percorso del file binario degli utenti. */
     private static final String FILE_UTENTI = "data/utenti.dat";
 
-    /** Percorso del file binario delle prenotazioni. */
+    /** <code>FILE_PRENOTAZIONI</code> indica il percorso del file binario delle prenotazioni. */
     private static final String FILE_PRENOTAZIONI = "data/prenotazioni.dat";
 
-    /** Percorso del file CSV del palinsesto proiezioni. */
+    /** <code>FILE_PROIEZIONI_CSV</code> indica il percorso del file CSV del palinsesto. */
     private static final String FILE_PROIEZIONI_CSV = "data/proiezioni.csv";
 
-    /** Formato data/ora usato nel file CSV delle proiezioni. */
+    /** <code>CSV_FORMATTER</code> definisce il formato data/ora adottato nel file CSV. */
     private static final DateTimeFormatter CSV_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
-    /** Lista in memoria degli utenti registrati. */
+    /** <code>listaUtenti</code> mantiene in memoria gli utenti registrati nel sistema. */
     private List<Utente> listaUtenti = new ArrayList<>();
 
-    /** Lista in memoria delle prenotazioni effettuate. */
+    /** <code>listaPrenotazioni</code> mantiene in memoria le prenotazioni effettuate. */
     private List<Prenotazione> listaPrenotazioni = new ArrayList<>();
 
-    /** Lista in memoria delle proiezioni in palinsesto. */
+    /** <code>listaProiezioni</code> mantiene in memoria le proiezioni in palinsesto. */
     private List<Proiezione> listaProiezioni = new ArrayList<>();
+
 
     // =========================================================================
     // SICUREZZA / CIFRATURA PASSWORD
@@ -76,9 +77,9 @@ public class GestoreDati {
 
     /**
      * Cifra una password in chiaro tramite algoritmo di hashing SHA-256.
-     *
      * @param passwordInChiaro la password inserita dall'utente
      * @return rappresentazione esadecimale dell'hash SHA-256
+     * @throws IllegalStateException se l'algoritmo SHA-256 non è disponibile nella JVM
      */
     public static String cifraPassword(String passwordInChiaro) {
         try {
@@ -176,6 +177,8 @@ public class GestoreDati {
         }
 
         listaProiezioni.clear();
+        int righeScartate = 0;
+
         try (BufferedReader br = Files.newBufferedReader(csvPath, StandardCharsets.UTF_8)) {
             String line = br.readLine(); // Salta l'intestazione
 
@@ -183,28 +186,41 @@ public class GestoreDati {
                 if (line.trim().isEmpty()) {
                     continue;
                 }
-                String[] values = line.split(",(?=([^\"]*\"[^\"]*\")*[^\"]*$)");
+                try {
+                    String[] values = line.split(",(?=([^\"]*\"[^\"]*\")*[^\"]*$)");
 
-                if (values.length >= 8) {
-                    String dataOra = values[0].replace("\"", "").trim();
-                    String titolo = values[1].replace("\"", "").trim();
-                    String genere = values[2].replace("\"", "").trim();
-                    String regista = values[3].replace("\"", "").trim();
-                    int anno = Integer.parseInt(values[4].replace("\"", "").trim());
-                    int durata = Integer.parseInt(values[5].replace("\"", "").trim());
-                    int etaMin = Integer.parseInt(values[6].replace("\"", "").trim());
-                    double prezzo = Double.parseDouble(values[7].replace("\"", "").trim().replace(",", "."));
+                    if (values.length == 8 || values.length == 9) {
+                        String dataOra = values[0].replace("\"", "").trim();
+                        String titolo = values[1].replace("\"", "").trim();
+                        String genere = values[2].replace("\"", "").trim();
+                        String regista = values[3].replace("\"", "").trim();
+                        int anno = Integer.parseInt(values[4].replace("\"", "").trim());
+                        int durata = Integer.parseInt(values[5].replace("\"", "").trim());
+                        int etaMin = Integer.parseInt(values[6].replace("\"", "").trim());
 
-                    Proiezione p = new Proiezione(
-                            LocalDateTime.parse(dataOra, CSV_FORMATTER),
-                            titolo, genere, regista, anno, durata, etaMin, prezzo
-                    );
-                    listaProiezioni.add(p);
+                        String prezzoRaw = (values.length == 9)
+                                ? values[7].replace("\"", "").trim() + "." + values[8].replace("\"", "").trim()
+                                : values[7].replace("\"", "").trim().replace(",", ".");
+                        double prezzo = Double.parseDouble(prezzoRaw);
+
+                        Proiezione p = new Proiezione(
+                                LocalDateTime.parse(dataOra, CSV_FORMATTER),
+                                titolo, genere, regista, anno, durata, etaMin, prezzo
+                        );
+                        listaProiezioni.add(p);
+                    } else {
+                        righeScartate++;
+                    }
+                } catch (Exception rowEx) {
+                    righeScartate++;
                 }
             }
             System.out.println("Caricate " + listaProiezioni.size() + " proiezioni dal CSV con successo!");
-        } catch (Exception e) {
-            System.err.println("Errore durante la lettura del CSV: " + e.getMessage());
+            if (righeScartate > 0) {
+                System.err.println("Avviso: scartate " + righeScartate + " righe malformate nel CSV.");
+            }
+        } catch (IOException e) {
+            System.err.println("Errore durante l'apertura del CSV: " + e.getMessage());
         }
     }
 
@@ -362,7 +378,7 @@ public class GestoreDati {
         String userTrim = username.trim();
         String hashInserito = cifraPassword(password.trim());
         for (Utente u : listaUtenti) {
-            if (u.getUsername().equals(userTrim) && u.getPassword().equals(hashInserito)) {
+            if (u.getUsername().equalsIgnoreCase(userTrim) && u.getPassword().equals(hashInserito)) {
                 return u;
             }
         }

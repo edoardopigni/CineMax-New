@@ -1,7 +1,7 @@
 /*
  * Progetto CineMax - Laboratorio Interdisciplinare A
  * Autori:
- * - Daniele Paoli, Matricola: [MATRICOLA], Sede: VA
+ * - Daniele Paoli, Matricola: 761614, Sede: VA
  * - Edoardo Pigni, Matricola: 761118, Sede: VA
  * - Anes Khaia, Matricola: 760038, Sede: VA
  */
@@ -15,7 +15,6 @@ import java.util.UUID;
 
 /**
  * Rappresenta la prenotazione di biglietti effettuata da un Cliente per una specifica Proiezione.
- *
  * @author Daniele Paoli
  * @author Edoardo Pigni
  * @author Anes Khaia
@@ -23,36 +22,35 @@ import java.util.UUID;
  */
 public class Prenotazione implements Serializable {
 
-    /** Identificativo univoco di versione per la serializzazione. */
+    /** <code>serialVersionUID</code> identifica la versione della classe per la serializzazione. */
     private static final long serialVersionUID = 2L;
 
-    /** Formatter standard per la rappresentazione testuale di data e ora. */
+    /** <code>FORMATTER</code> definisce il formato testuale standard per data e ora. */
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
-    /** Codice identificativo alfanumerico univoco della prenotazione. */
+    /** <code>codicePrenotazione</code> memorizza il codice alfanumerico univoco della prenotazione. */
     private String codicePrenotazione;
 
-    /** Username del cliente titolare della prenotazione. */
+    /** <code>usernameCliente</code> memorizza lo username del cliente titolare. */
     private String usernameCliente;
 
-    /** Titolo del film prenotato. */
+    /** <code>titoloFilm</code> memorizza il titolo del film prenotato. */
     private String titoloFilm;
 
-    /** Data e ora della proiezione prenotata. */
+    /** <code>dataOraProiezione</code> memorizza data e ora della proiezione prenotata. */
     private LocalDateTime dataOraProiezione;
 
-    /** Numero di posti riservati. */
+    /** <code>numeroPosti</code> memorizza il numero di posti riservati. */
     private int numeroPosti;
 
-    /** Costo unitario del singolo biglietto in Euro. */
+    /** <code>costoSingolo</code> memorizza il costo unitario del singolo biglietto in Euro. */
     private double costoSingolo;
 
-    /** Importo totale della prenotazione in Euro. */
+    /** <code>costoTotale</code> memorizza l'importo complessivo della prenotazione in Euro. */
     private double costoTotale;
 
     /**
      * Costruttore per creare una nuova prenotazione con codice univoco generato automaticamente.
-     *
      * @param usernameCliente   lo username del cliente
      * @param titoloFilm        il titolo del film
      * @param dataOraProiezione la data e l'ora della proiezione
@@ -70,63 +68,88 @@ public class Prenotazione implements Serializable {
         this.costoTotale = numeroPosti * costoSingolo;
     }
 
-    /** @return il codice univoco a 8 caratteri della prenotazione */
+    /**
+     * Restituisce il codice univoco della prenotazione.
+     * @return il codice univoco a 8 caratteri della prenotazione
+     */
     public String getCodicePrenotazione() {
         return codicePrenotazione;
     }
 
-    /** @param codicePrenotazione il nuovo codice prenotazione */
+    /**
+     * Imposta il codice univoco della prenotazione.
+     * @param codicePrenotazione il nuovo codice prenotazione
+     */
     public void setCodicePrenotazione(String codicePrenotazione) {
         this.codicePrenotazione = codicePrenotazione;
     }
 
-    /** @return lo username del cliente titolare */
+    /**
+     * Restituisce lo username del cliente titolare.
+     * @return lo username del cliente titolare
+     */
     public String getUsernameCliente() {
         return usernameCliente;
     }
 
-    /** @param usernameCliente il nuovo username del cliente */
+    /**
+     * Imposta lo username del cliente titolare.
+     * @param usernameCliente il nuovo username del cliente
+     */
     public void setUsernameCliente(String usernameCliente) {
         this.usernameCliente = usernameCliente;
     }
 
-    /** @return il titolo del film prenotato */
+    /**
+     * Restituisce il titolo del film prenotato.
+     * @return il titolo del film prenotato
+     */
     public String getTitoloFilm() {
         return titoloFilm;
     }
 
-    /** @param titoloFilm il nuovo titolo del film */
+    /**
+     * Imposta il titolo del film prenotato.
+     * @param titoloFilm il nuovo titolo del film
+     */
     public void setTitoloFilm(String titoloFilm) {
         this.titoloFilm = titoloFilm;
     }
 
-    /** @return data e ora della proiezione come {@link LocalDateTime} */
+    /**
+     * Restituisce data e ora della proiezione prenotata.
+     * @return data e ora della proiezione come {@link LocalDateTime}
+     */
     public LocalDateTime getDataOraProiezione() {
         return dataOraProiezione;
     }
 
-    /** @param dataOraProiezione la nuova data e ora della proiezione */
+    /**
+     * Imposta data e ora della proiezione prenotata.
+     * @param dataOraProiezione la nuova data e ora della proiezione
+     */
     public void setDataOraProiezione(LocalDateTime dataOraProiezione) {
         this.dataOraProiezione = dataOraProiezione;
     }
 
     /**
-     * Restituisce data e ora della proiezione formattate come stringa ({@code dd/MM/yyyy HH:mm}).
-     *
+     * Restituisce data e ora della proiezione formattate come stringa (<code>dd/MM/yyyy HH:mm</code>).
      * @return la data e ora in formato testuale
      */
     public String getDataOraStringa() {
         return dataOraProiezione != null ? dataOraProiezione.format(FORMATTER) : "";
     }
 
-    /** @return il numero di posti prenotati */
+    /**
+     * Restituisce il numero di posti prenotati.
+     * @return il numero di posti prenotati
+     */
     public int getNumeroPosti() {
         return numeroPosti;
     }
 
     /**
      * Aggiorna il numero di posti e ricalcola automaticamente il costo totale.
-     *
      * @param numeroPosti la nuova quantità di posti
      */
     public void setNumeroPosti(int numeroPosti) {
@@ -134,14 +157,16 @@ public class Prenotazione implements Serializable {
         this.costoTotale = this.numeroPosti * this.costoSingolo;
     }
 
-    /** @return il costo unitario del singolo biglietto */
+    /**
+     * Restituisce il costo unitario del singolo biglietto.
+     * @return il costo unitario del singolo biglietto
+     */
     public double getCostoSingolo() {
         return costoSingolo;
     }
 
     /**
      * Aggiorna il costo unitario e ricalcola automaticamente il costo totale.
-     *
      * @param costoSingolo il nuovo prezzo unitario del biglietto
      */
     public void setCostoSingolo(double costoSingolo) {
@@ -149,19 +174,24 @@ public class Prenotazione implements Serializable {
         this.costoTotale = this.numeroPosti * this.costoSingolo;
     }
 
-    /** @return il costo totale della prenotazione */
+    /**
+     * Restituisce il costo totale della prenotazione.
+     * @return il costo totale della prenotazione
+     */
     public double getCostoTotale() {
         return costoTotale;
     }
 
-    /** @param costoTotale il nuovo costo totale */
+    /**
+     * Imposta il costo totale della prenotazione.
+     * @param costoTotale il nuovo costo totale
+     */
     public void setCostoTotale(double costoTotale) {
         this.costoTotale = costoTotale;
     }
 
     /**
-     * Restituisce una scheda dettagliata della prenotazione per {@code visualizzaPrenotazione()}.
-     *
+     * Restituisce una scheda dettagliata della prenotazione per <code>visualizzaPrenotazione()</code>.
      * @param nomeCompletoCliente nome e cognome del cliente titolare
      * @return stringa multi-riga con tutti i campi richiesti dalle specifiche
      */
@@ -182,7 +212,6 @@ public class Prenotazione implements Serializable {
 
     /**
      * Restituisce una rappresentazione compatta della prenotazione.
-     *
      * @return stringa riassuntiva della prenotazione
      */
     @Override

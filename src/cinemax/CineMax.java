@@ -17,12 +17,9 @@ import java.util.Scanner;
 
 /**
  * Classe principale (Entry Point) dell'applicazione CineMax.
- * <p>
- * Gestisce l'interfaccia testuale da terminale (TUI), il menu iniziale,
+ * <p>Gestisce l'interfaccia testuale da terminale (TUI), il menu iniziale,
  * i flussi Guest, Registrazione e Login, e le aree riservate per Cliente,
  * Proiezionista e Bigliettaio.
- * </p>
- *
  * @author Daniele Paoli
  * @author Edoardo Pigni
  * @author Anes Khaia
@@ -30,19 +27,14 @@ import java.util.Scanner;
  */
 public class CineMax {
 
-    /**
-     * Formatter per l'input di date senza orario (GG/MM/AAAA).
-     */
+    /** <code>DATA_FORMATTER</code> definisce il formato per l'input di date senza orario (GG/MM/AAAA). */
     private static final DateTimeFormatter DATA_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    /**
-     * Numero massimo di proiezioni mostrate per singola pagina negli elenchi.
-     */
+    /** <code>ELEMENTI_PER_PAGINA</code> stabilisce il numero massimo di proiezioni mostrate per singola pagina negli elenchi. */
     private static final int ELEMENTI_PER_PAGINA = 15;
 
     /**
      * Metodo di avvio principale dell'applicazione CineMax.
-     *
      * @param args argomenti da riga di comando (non utilizzati)
      */
     public static void main(String[] args) {
@@ -93,7 +85,9 @@ public class CineMax {
     // =========================================================================
 
     /**
-     * Gestisce l'autenticazione e l'instradamento al menu del ruolo corrispondente.
+     * Gestisce l'autenticazione dell'utente e l'instradamento al menu del ruolo corrispondente.
+     * @param scanner lettore dell'input da tastiera
+     * @param db      gestore dei dati dell'applicazione
      */
     private static void eseguiLogin(Scanner scanner, GestoreDati db) {
         System.out.println("\n--- LOGIN ---");
@@ -127,7 +121,9 @@ public class CineMax {
     }
 
     /**
-     * Gestisce la registrazione validata di un nuovo cliente ({@code registraCliente()}).
+     * Gestisce la registrazione validata di un nuovo cliente (<code>registraCliente()</code>).
+     * @param scanner lettore dell'input da tastiera
+     * @param db      gestore dei dati dell'applicazione
      */
     private static void eseguiRegistrazioneCliente(Scanner scanner, GestoreDati db) {
         System.out.println("\n--- REGISTRAZIONE NUOVO CLIENTE ---");
@@ -185,6 +181,8 @@ public class CineMax {
     /**
      * Avvia la modalità Guest chiedendo opzionalmente un titolo parziale all'ingresso
      * e aprendo il sottomenu di ricerca e consultazione proiezioni.
+     * @param scanner lettore dell'input da tastiera
+     * @param db      gestore dei dati dell'applicazione
      */
     private static void avviaModalitaGuest(Scanner scanner, GestoreDati db) {
         System.out.println("\n--- MODALITÀ GUEST ---");
@@ -230,7 +228,10 @@ public class CineMax {
     // =========================================================================
 
     /**
-     * Menu dedicato alle operazioni del Cliente autenticato.
+     * Gestisce il menu dedicato alle operazioni del Cliente autenticato.
+     * @param scanner lettore dell'input da tastiera
+     * @param db      gestore dei dati dell'applicazione
+     * @param cliente utente cliente autenticato
      */
     private static void menuCliente(Scanner scanner, GestoreDati db, Utente cliente) {
         boolean inAreaRiservata = true;
@@ -272,6 +273,9 @@ public class CineMax {
 
     /**
      * Visualizza l'elenco delle prenotazioni del cliente con possibilità di aprire la scheda dettagliata.
+     * @param scanner lettore dell'input da tastiera
+     * @param db      gestore dei dati dell'applicazione
+     * @param cliente utente cliente autenticato
      */
     private static void visualizzaPrenotazioniCliente(Scanner scanner, GestoreDati db, Utente cliente) {
         System.out.println("\n--- LE MIE PRENOTAZIONI ---");
@@ -296,7 +300,10 @@ public class CineMax {
 
     /**
      * Consente al cliente di spostare la data di una prenotazione futura su un'altra proiezione
-     * futura dello stesso film ({@code modificaPrenotazione()}).
+     * futura dello stesso film (<code>modificaPrenotazione()</code>).
+     * @param scanner lettore dell'input da tastiera
+     * @param db      gestore dei dati dell'applicazione
+     * @param cliente utente cliente autenticato
      */
     private static void modificaPrenotazioneCliente(Scanner scanner, GestoreDati db, Utente cliente) {
         System.out.println("\n--- MODIFICA DATA PRENOTAZIONE ---");
@@ -353,7 +360,10 @@ public class CineMax {
     }
 
     /**
-     * Consente al cliente di cancellare una propria prenotazione futura ({@code eliminaPrenotazione()}).
+     * Consente al cliente di cancellare una propria prenotazione futura (<code>eliminaPrenotazione()</code>).
+     * @param scanner lettore dell'input da tastiera
+     * @param db      gestore dei dati dell'applicazione
+     * @param cliente utente cliente autenticato
      */
     private static void eliminaPrenotazioneCliente(Scanner scanner, GestoreDati db, Utente cliente) {
         System.out.println("\n--- CANCELLA PRENOTAZIONE ---");
@@ -392,6 +402,9 @@ public class CineMax {
 
     /**
      * Restituisce solo le prenotazioni future di uno specifico cliente.
+     * @param db      gestore dei dati dell'applicazione
+     * @param cliente utente cliente autenticato
+     * @return lista delle prenotazioni future del cliente
      */
     private static List<Prenotazione> getPrenotazioniFutureCliente(GestoreDati db, Utente cliente) {
         List<Prenotazione> future = new ArrayList<>();
@@ -409,7 +422,11 @@ public class CineMax {
     // =========================================================================
 
     /**
-     * Acquisisce i criteri opzionali di ricerca dall'utente ed esegue {@code cercaProiezione()}.
+     * Acquisisce i criteri opzionali di ricerca dall'utente ed esegue <code>cercaProiezione()</code>.
+     * @param scanner    lettore dell'input da tastiera
+     * @param db         gestore dei dati dell'applicazione
+     * @param soloFuture <code>true</code> per filtrare solo le proiezioni future, <code>false</code> per includere tutte
+     * @return lista delle proiezioni corrispondenti ai criteri inseriti
      */
     private static List<Proiezione> eseguiRicercaMultiCriterio(Scanner scanner, GestoreDati db, boolean soloFuture) {
         System.out.println("\n--- RICERCA PROIEZIONI ---");
@@ -444,7 +461,11 @@ public class CineMax {
 
     /**
      * Mostra i risultati di ricerca paginati, apre i dettagli della proiezione selezionata
-     * ({@code visualizzaProiezione()}) e, se l'utente è un Cliente autenticato, permette di prenotare.
+     * (<code>visualizzaProiezione()</code>) e, se l'utente è un Cliente autenticato, permette di prenotare.
+     * @param scanner   lettore dell'input da tastiera
+     * @param db        gestore dei dati dell'applicazione
+     * @param risultati lista delle proiezioni ottenute dalla ricerca
+     * @param cliente   utente cliente autenticato, oppure <code>null</code> in modalità Guest
      */
     private static void gestisciRisultatiProiezioni(Scanner scanner, GestoreDati db,
                                                     List<Proiezione> risultati, Utente cliente) {
@@ -484,6 +505,11 @@ public class CineMax {
 
     /**
      * Completa la creazione di una prenotazione verificando il numero di posti richiesti.
+     * @param scanner          lettore dell'input da tastiera
+     * @param db               gestore dei dati dell'applicazione
+     * @param cliente          cliente che effettua la prenotazione
+     * @param proiezione       proiezione selezionata
+     * @param postiDisponibili numero di posti liberi residui in sala
      */
     private static void eseguiPrenotazione(Scanner scanner, GestoreDati db, Utente cliente,
                                            Proiezione proiezione, int postiDisponibili) {
@@ -511,8 +537,10 @@ public class CineMax {
     /**
      * Visualizza una lista di proiezioni in pagine da {@value #ELEMENTI_PER_PAGINA} elementi
      * e consente di selezionarne una per numero.
-     *
-     * @return la {@link Proiezione} scelta, oppure {@code null} se l'utente torna indietro
+     * @param scanner lettore dell'input da tastiera
+     * @param db      gestore dei dati dell'applicazione
+     * @param elenco  lista delle proiezioni da visualizzare
+     * @return la {@link Proiezione} scelta, oppure <code>null</code> se l'utente torna indietro
      */
     private static Proiezione selezionaProiezionePaginata(Scanner scanner, GestoreDati db, List<Proiezione> elenco) {
         int totale = elenco.size();
@@ -562,7 +590,10 @@ public class CineMax {
     }
 
     /**
-     * Legge una stringa non vuota da console.
+     * Legge una stringa obbligatoria non vuota da console.
+     * @param scanner lettore dell'input da tastiera
+     * @param prompt  messaggio mostrato all'utente
+     * @return stringa non vuota inserita dall'utente
      */
     private static String leggiTestoObbligatorio(Scanner scanner, String prompt) {
         while (true) {
@@ -576,7 +607,10 @@ public class CineMax {
     }
 
     /**
-     * Legge una data opzionale nel formato {@code dd/MM/yyyy} (Invio per saltare).
+     * Legge una data opzionale nel formato <code>dd/MM/yyyy</code> (Invio per saltare).
+     * @param scanner lettore dell'input da tastiera
+     * @param prompt  messaggio mostrato all'utente
+     * @return oggetto {@link LocalDate} valido, oppure <code>null</code> se il campo è vuoto
      */
     private static LocalDate leggiDataOpzionale(Scanner scanner, String prompt) {
         while (true) {
@@ -595,6 +629,9 @@ public class CineMax {
 
     /**
      * Legge un numero decimale opzionale non negativo (Invio per saltare).
+     * @param scanner lettore dell'input da tastiera
+     * @param prompt  messaggio mostrato all'utente
+     * @return valore {@link Double} non negativo, oppure <code>null</code> se il campo è vuoto
      */
     private static Double leggiDoubleOpzionale(Scanner scanner, String prompt) {
         while (true) {
@@ -617,7 +654,9 @@ public class CineMax {
     }
 
     /**
-     * Legge un intero gestendo eventuali errori di formato.
+     * Legge un intero da console gestendo eventuali errori di formato.
+     * @param scanner lettore dell'input da tastiera
+     * @return il numero intero inserito, oppure <code>-1</code> in caso di formato non valido
      */
     private static int leggiIntero(Scanner scanner) {
         try {
@@ -633,7 +672,10 @@ public class CineMax {
     // =========================================================================
 
     /**
-     * Menu dedicato al Proiezionista.
+     * Gestisce il menu dedicato alle operazioni del Proiezionista autenticato.
+     * @param scanner       lettore dell'input da tastiera
+     * @param db            gestore dei dati dell'applicazione
+     * @param proiezionista utente proiezionista autenticato
      */
     private static void menuProiezionista(Scanner scanner, GestoreDati db, Utente proiezionista) {
         boolean inMenu = true;
@@ -669,6 +711,13 @@ public class CineMax {
         }
     }
 
+    /**
+     * Acquisisce i metadati di un film e consente al proiezionista di programmare una o più
+     * proiezioni future verificando l'assenza di sovrapposizioni (<code>aggiungiProiezione()</code>).
+     * @param scanner   lettore dell'input da tastiera
+     * @param db        gestore dei dati dell'applicazione
+     * @param formatter formatter per la lettura di data e ora (<code>yyyy-MM-dd HH:mm</code>)
+     */
     private static void aggiungiProiezioneStaff(Scanner scanner, GestoreDati db, DateTimeFormatter formatter) {
         System.out.println("\n--- AGGIUNGI PROIEZIONE ---");
         String titolo = leggiTestoObbligatorio(scanner, "Titolo Film: ");
@@ -742,6 +791,13 @@ public class CineMax {
         }
     }
 
+    /**
+     * Permette al proiezionista di cercare e modificare data e ora di una proiezione
+     * priva di prenotazioni attive (<code>modificaProiezione()</code>).
+     * @param scanner   lettore dell'input da tastiera
+     * @param db        gestore dei dati dell'applicazione
+     * @param formatter formatter per la lettura di data e ora (<code>yyyy-MM-dd HH:mm</code>)
+     */
     private static void modificaProiezioneStaff(Scanner scanner, GestoreDati db, DateTimeFormatter formatter) {
         System.out.println("\n--- MODIFICA PROIEZIONE ---");
         List<Proiezione> risultati = eseguiRicercaMultiCriterio(scanner, db, false);
@@ -757,7 +813,7 @@ public class CineMax {
             System.out.println("Impossibile modificare: esistono già prenotazioni attive per questo spettacolo!");
             return;
         }
-        while(true) {
+        while (true) {
             System.out.print("Nuova Data e Ora (es. 2026-12-25 21:00), oppure 0 per annullare: ");
             String nuovaDataStr = scanner.nextLine().trim();
             if (nuovaDataStr.equals("0")) {
@@ -783,6 +839,12 @@ public class CineMax {
         }
     }
 
+    /**
+     * Permette al proiezionista di cercare ed eliminare una proiezione priva di prenotazioni
+     * attive (<code>eliminaProiezione()</code>).
+     * @param scanner lettore dell'input da tastiera
+     * @param db      gestore dei dati dell'applicazione
+     */
     private static void eliminaProiezioneStaff(Scanner scanner, GestoreDati db) {
         System.out.println("\n--- ELIMINA PROIEZIONE ---");
         List<Proiezione> risultati = eseguiRicercaMultiCriterio(scanner, db, false);
@@ -808,9 +870,11 @@ public class CineMax {
     }
 
     /**
-     * Menu dedicato al Bigliettaio.
+     * Gestisce il menu dedicato alle operazioni del Bigliettaio autenticato.
+     * @param scanner     lettore dell'input da tastiera
+     * @param db          gestore dei dati dell'applicazione
+     * @param bigliettaio utente bigliettaio autenticato
      */
-
     private static void menuBigliettaio(Scanner scanner, GestoreDati db, Utente bigliettaio) {
         boolean inMenu = true;
 
@@ -857,6 +921,13 @@ public class CineMax {
         }
     }
 
+    /**
+     * Stampa un elenco numerato di prenotazioni per il bigliettaio e consente di aprire
+     * la scheda dettagliata della prenotazione selezionata (<code>visualizzaPrenotazione()</code>).
+     * @param scanner lettore dell'input da tastiera
+     * @param db      gestore dei dati dell'applicazione
+     * @param elenco  lista delle prenotazioni trovate
+     */
     private static void gestisciListaPrenotazioniBigliettaio(Scanner scanner, GestoreDati db, List<Prenotazione> elenco) {
         if (elenco.isEmpty()) {
             System.out.println("Nessuna prenotazione trovata.");
@@ -876,5 +947,4 @@ public class CineMax {
             System.out.println("\n" + scelta.toDettaglioString(nomeCompleto));
         }
     }
-
 }
