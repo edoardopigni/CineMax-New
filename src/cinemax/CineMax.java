@@ -760,7 +760,7 @@ public class CineMax {
         while(true) {
             System.out.print("Nuova Data e Ora (es. 2026-12-25 21:00), oppure 0 per annullare: ");
             String nuovaDataStr = scanner.nextLine().trim();
-            if (nuovaDataStr.equals(0)) {
+            if (nuovaDataStr.equals("0")) {
                 System.out.println("Modifica annullata");
                 return;
             }
