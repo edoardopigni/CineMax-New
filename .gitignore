@@ -1,3 +1,9 @@
 /bin/*
 !/bin/*.jar
-/bin/
+
+out/
+classes/
+.idea/
+*.iml
+.classpath
+.project
