@@ -1,7 +1,7 @@
 /*
  * Progetto CineMax - Laboratorio Interdisciplinare A
  * Autori:
- * - Daniele Paoli, Matricola: [MATRICOLA], Sede: VA
+ * - Daniele Paoli, Matricola: 761614, Sede: VA
  * - Edoardo Pigni, Matricola: 761118, Sede: VA
  * - Anes Khaia, Matricola: 760038, Sede: VA
  */
@@ -14,7 +14,6 @@ import java.util.Locale;
 
 /**
  * Rappresenta una singola proiezione cinematografica programmata nel palinsesto del cinema.
- *
  * @author Daniele Paoli
  * @author Edoardo Pigni
  * @author Anes Khaia
@@ -22,34 +21,34 @@ import java.util.Locale;
  */
 public class Proiezione implements Serializable {
 
-    /** Identificativo univoco di versione per la serializzazione. */
+    /** <code>serialVersionUID</code> identifica la versione della classe per la serializzazione. */
     private static final long serialVersionUID = 2L;
 
-    /** Capienza massima standard di posti a sedere per la sala di proiezione. */
+    /** <code>POSTI_TOTALI</code> definisce la capienza massima della sala monosala (200 posti). */
     public static final int POSTI_TOTALI = 200;
 
-    /** Data e ora di programmazione della proiezione. */
+    /** <code>dataOraProiezione</code> memorizza data e ora di programmazione della proiezione. */
     private LocalDateTime dataOraProiezione;
 
-    /** Titolo dell'opera cinematografica proiettata. */
+    /** <code>titoloFilm</code> memorizza il titolo dell'opera cinematografica proiettata. */
     private String titoloFilm;
 
-    /** Genere cinematografico del film. */
+    /** <code>genere</code> memorizza il genere cinematografico del film. */
     private String genere;
 
-    /** Nome e cognome del regista del film. */
+    /** <code>regista</code> memorizza nome e cognome del regista del film. */
     private String regista;
 
-    /** Anno di uscita del film. */
+    /** <code>anno</code> memorizza l'anno di uscita del film. */
     private int anno;
 
-    /** Durata complessiva in minuti. */
+    /** <code>durataMinuti</code> memorizza la durata complessiva in minuti. */
     private int durataMinuti;
 
-    /** Età minima consigliata o vincolante per la visione. */
+    /** <code>etaMinima</code> memorizza l'età minima richiesta per la visione. */
     private int etaMinima;
 
-    /** Costo unitario del biglietto in Euro. */
+    /** <code>prezzoBiglietto</code> memorizza il costo unitario del biglietto in Euro. */
     private double prezzoBiglietto;
 
     /**
@@ -60,7 +59,6 @@ public class Proiezione implements Serializable {
 
     /**
      * Costruttore completo per inizializzare una proiezione cinematografica.
-     *
      * @param dataOraProiezione data e ora dello spettacolo
      * @param titoloFilm        titolo del film
      * @param genere            genere cinematografico
@@ -82,91 +80,138 @@ public class Proiezione implements Serializable {
         this.prezzoBiglietto = prezzoBiglietto;
     }
 
-    /** @return data e ora della proiezione */
+    /**
+     * Restituisce data e ora della proiezione.
+     * @return data e ora della proiezione
+     */
     public LocalDateTime getDataOraProiezione() {
         return dataOraProiezione;
     }
 
-    /** @param dataOraProiezione la nuova data e ora della proiezione */
+    /**
+     * Imposta data e ora della proiezione.
+     * @param dataOraProiezione la nuova data e ora della proiezione
+     */
     public void setDataOraProiezione(LocalDateTime dataOraProiezione) {
         this.dataOraProiezione = dataOraProiezione;
     }
 
-    /** @return il titolo del film */
+    /**
+     * Restituisce il titolo del film.
+     * @return il titolo del film
+     */
     public String getTitoloFilm() {
         return titoloFilm;
     }
 
-    /** @param titoloFilm il nuovo titolo del film */
+    /**
+     * Imposta il titolo del film.
+     * @param titoloFilm il nuovo titolo del film
+     */
     public void setTitoloFilm(String titoloFilm) {
         this.titoloFilm = titoloFilm;
     }
 
-    /** @return il genere del film */
+    /**
+     * Restituisce il genere del film.
+     * @return il genere del film
+     */
     public String getGenere() {
         return genere;
     }
 
-    /** @param genere il nuovo genere del film */
+    /**
+     * Imposta il genere del film.
+     * @param genere il nuovo genere del film
+     */
     public void setGenere(String genere) {
         this.genere = genere;
     }
 
-    /** @return il regista del film */
+    /**
+     * Restituisce il regista del film.
+     * @return il regista del film
+     */
     public String getRegista() {
         return regista;
     }
 
-    /** @param regista il nuovo regista del film */
+    /**
+     * Imposta il regista del film.
+     * @param regista il nuovo regista del film
+     */
     public void setRegista(String regista) {
         this.regista = regista;
     }
 
-    /** @return l'anno di uscita del film */
+    /**
+     * Restituisce l'anno di uscita del film.
+     * @return l'anno di uscita del film
+     */
     public int getAnno() {
         return anno;
     }
 
-    /** @param anno il nuovo anno di uscita */
+    /**
+     * Imposta l'anno di uscita del film.
+     * @param anno il nuovo anno di uscita
+     */
     public void setAnno(int anno) {
         this.anno = anno;
     }
 
-    /** @return la durata del film in minuti */
+    /**
+     * Restituisce la durata del film in minuti.
+     * @return la durata del film in minuti
+     */
     public int getDurataMinuti() {
         return durataMinuti;
     }
 
-    /** @param durataMinuti la nuova durata in minuti */
+    /**
+     * Imposta la durata del film in minuti.
+     * @param durataMinuti la nuova durata in minuti
+     */
     public void setDurataMinuti(int durataMinuti) {
         this.durataMinuti = durataMinuti;
     }
 
-    /** @return l'età minima richiesta */
+    /**
+     * Restituisce l'età minima richiesta per la visione.
+     * @return l'età minima richiesta
+     */
     public int getEtaMinima() {
         return etaMinima;
     }
 
-    /** @param etaMinima la nuova età minima */
+    /**
+     * Imposta l'età minima richiesta per la visione.
+     * @param etaMinima la nuova età minima
+     */
     public void setEtaMinima(int etaMinima) {
         this.etaMinima = etaMinima;
     }
 
-    /** @return il prezzo unitario del biglietto */
+    /**
+     * Restituisce il prezzo unitario del biglietto.
+     * @return il prezzo unitario del biglietto
+     */
     public double getPrezzoBiglietto() {
         return prezzoBiglietto;
     }
 
-    /** @param prezzoBiglietto il nuovo prezzo del biglietto */
+    /**
+     * Imposta il prezzo unitario del biglietto.
+     * @param prezzoBiglietto il nuovo prezzo del biglietto
+     */
     public void setPrezzoBiglietto(double prezzoBiglietto) {
         this.prezzoBiglietto = prezzoBiglietto;
     }
 
     /**
      * Restituisce una scheda completa con tutti i dettagli della proiezione e i posti liberi.
-     *
      * @param postiLiberi il numero di posti ancora disponibili in sala
-     * @return stringa multi-riga formattata per la funzione {@code visualizzaProiezione()}
+     * @return stringa multi-riga formattata per la funzione <code>visualizzaProiezione()</code>
      */
     public String toDettaglioString(int postiLiberi) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
@@ -189,8 +234,7 @@ public class Proiezione implements Serializable {
 
     /**
      * Restituisce una rappresentazione compatta della proiezione per gli elenchi.
-     *
-     * @return stringa nel formato {@code "GG/MM/AAAA HH:mm | Titolo (Anno) [Genere] - Prezzo€"}
+     * @return stringa nel formato <code>"GG/MM/AAAA HH:mm | Titolo (Anno) [Genere] - Prezzo€"</code>
      */
     @Override
     public String toString() {
