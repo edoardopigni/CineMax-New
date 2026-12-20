@@ -1,7 +1,7 @@
 /*
  * Progetto CineMax - Laboratorio Interdisciplinare A
  * Autori:
- * - Daniele Paoli, Matricola: [761614], Sede: VA
+ * - Daniele Paoli, Matricola: 761614, Sede: VA
  * - Edoardo Pigni, Matricola: 761118, Sede: VA
  * - Anes Khaia, Matricola: 760038, Sede: VA
  */

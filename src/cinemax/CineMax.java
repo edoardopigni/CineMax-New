@@ -905,6 +905,12 @@ public class CineMax {
                     String titoloFilm = scanner.nextLine().trim();
                     LocalDate dataDa = leggiDataOpzionale(scanner, "Data inizio (GG/MM/AAAA): ");
                     LocalDate dataA = leggiDataOpzionale(scanner, "Data fine   (GG/MM/AAAA): ");
+                    if (dataDa != null && dataA != null && dataA.isBefore(dataDa)) {
+                        System.out.println("Avviso: la data di fine precede la data di inizio; intervallo scambiato automaticamente.");
+                        LocalDate tmp = dataDa;
+                        dataDa = dataA;
+                        dataA = tmp;
+                    }
 
                     List<Prenotazione> trovate = db.cercaPrenotazione(codice, nomeCognome, titoloFilm, dataDa, dataA);
                     gestisciListaPrenotazioniBigliettaio(scanner, db, trovate);

@@ -29,4 +29,4 @@ l'applicazione trovi correttamente i file dati nella sottocartella data/.)
 
 CREDENZIALI DI TEST PRECARICATE
 - Proiezionisti: proiezionista1 / pass123 , proiezionista2 / pass123
-- Bigliettai:    bigliettaio1..5 / pass1230
+- Bigliettai:    bigliettaio1..5 / pass123
